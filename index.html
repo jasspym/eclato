@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclato</title>
+<style>
+  html, body { height:100%; margin:0; }
+  body { display:grid; place-content:center; gap:.5rem; padding:0 1.5rem; box-sizing:border-box;
+         background:#0b0b0b; color:#fff; text-align:center;
+         font:1.1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  h1 { margin:0; font-size:clamp(3rem,18vw,7rem); line-height:1; font-weight:900; color:#ffd91a; }
+  p { margin:0; }
+  a { color:inherit; padding:.75rem; display:inline-block; }
+</style>
+</head>
+<body>
+<h1>Eclato</h1>
+<p id="soon">Coming soon.</p>
+<p id="stores" hidden><a id="ios">App Store</a> <a id="android">Google Play</a></p>
+<script>
+  // Adresse imprimée sur les images partagées. Passer à true quand les deux fiches sont en ligne.
+  const published = false;
+  const stores = {
+    ios: 'https://apps.apple.com/app/id6852144850',
+    android: 'https://play.google.com/store/apps/details?id=com.jasspymstudio.eclato',
+  };
+  const soon = { fr: 'Bientôt disponible.', es: 'Muy pronto.', pt: 'Em breve.', it: 'In arrivo.', de: 'Bald verfügbar.' };
+  const lang = (navigator.language || 'en').slice(0, 2);
+  if (soon[lang]) {
+    document.documentElement.lang = lang;
+    document.getElementById('soon').textContent = soon[lang];
+  }
+  if (published) {
+    for (const id in stores) document.getElementById(id).href = stores[id];
+    document.getElementById('soon').hidden = true;
+    document.getElementById('stores').hidden = false;
+    const agent = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(agent)) location.replace(stores.ios);
+    else if (/Android/.test(agent)) location.replace(stores.android);
+  }
+</script>
+</body>
+</html>
